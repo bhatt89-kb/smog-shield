@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { fetchAqi } from "@/lib/aqi";
 
-const jsonResponse = (data: unknown, ok = true) =>
-  ({ ok, json: async () => data }) as Response;
+const jsonResponse = (data: unknown, ok = true) => ({ ok, json: async () => data }) as Response;
 
 const airPayload = {
   list: [{ main: { aqi: 4 }, components: { pm2_5: 95.4, pm10: 160.2 } }],

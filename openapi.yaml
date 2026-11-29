@@ -3,20 +3,20 @@ info:
   title: Smog Shield AI API
   description: |
     Personalized air quality advice API for families and communities facing winter smog.
-    
+
     ## Features
     - Live air quality data from OpenWeather API
     - AI-generated personalized recommendations via Google Gemini
     - Rate limiting and caching for optimal performance
     - Input validation and security controls
-    
+
     ## Authentication
     No authentication required - this is a public API with rate limiting per IP address.
-    
+
     ## Rate Limits
     - `/api/generate`: 5 requests per minute per IP
     - `/api/cities`: 20 requests per minute per IP
-    
+
   version: 1.0.0
   contact:
     name: Smog Shield AI
@@ -46,12 +46,12 @@ paths:
         - Live air quality data for the specified city
         - Household composition and lifestyle factors
         - AI-powered recommendations via Google Gemini
-        
+
         Returns 6 actionable recommendations across 3 categories:
         - Low-emission daily routines
         - Indoor air quality hacks
         - Sustainable alternatives
-        
+
         Each recommendation includes quantified impact estimates.
       tags:
         - advice
@@ -61,7 +61,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LifestyleInput'
+              $ref: "#/components/schemas/LifestyleInput"
             examples:
               family_delhi:
                 summary: Family in Delhi
@@ -86,7 +86,7 @@ paths:
                   hasPurifier: true
                   language: "hi"
       responses:
-        '200':
+        "200":
           description: Successfully generated advice
           headers:
             X-Cache:
@@ -101,13 +101,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AdviceResponse'
-        '400':
+                $ref: "#/components/schemas/AdviceResponse"
+        "400":
           description: Invalid input
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
               examples:
                 invalid_city:
                   value:
@@ -115,21 +115,21 @@ paths:
                     issues:
                       - path: "city"
                         message: "City is too short"
-        '404':
+        "404":
           description: City not found
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
               example:
                 error: "We couldn't find that city."
-        '413':
+        "413":
           description: Payload too large
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-        '429':
+                $ref: "#/components/schemas/Error"
+        "429":
           description: Rate limit exceeded
           headers:
             Retry-After:
@@ -139,21 +139,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
               example:
                 error: "Too many requests. Please wait."
-        '500':
+        "500":
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-        '502':
+                $ref: "#/components/schemas/Error"
+        "502":
           description: Upstream service failure
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: "#/components/schemas/Error"
 
   /api/cities:
     get:
@@ -180,7 +180,7 @@ paths:
             with_country:
               value: "Dehradun, IN"
       responses:
-        '200':
+        "200":
           description: List of matching cities
           content:
             application/json:
@@ -190,7 +190,7 @@ paths:
                   suggestions:
                     type: array
                     items:
-                      $ref: '#/components/schemas/CitySuggestion'
+                      $ref: "#/components/schemas/CitySuggestion"
                   version:
                     type: string
                     example: "1.0.0"
@@ -200,7 +200,7 @@ paths:
                     value: "Delhi, IN"
                   - label: "New Delhi, Delhi, IN"
                     value: "New Delhi, IN"
-        '400':
+        "400":
           description: Invalid query parameter
           content:
             application/json:
@@ -212,7 +212,7 @@ paths:
                     items: {}
               example:
                 suggestions: []
-        '429':
+        "429":
           description: Rate limit exceeded
           headers:
             Retry-After:
@@ -226,7 +226,7 @@ paths:
                   suggestions:
                     type: array
                     items: {}
-        '502':
+        "502":
           description: Upstream geocoding service failure
           content:
             application/json:
@@ -299,9 +299,9 @@ components:
         - advice
       properties:
         aqi:
-          $ref: '#/components/schemas/AqiData'
+          $ref: "#/components/schemas/AqiData"
         advice:
-          $ref: '#/components/schemas/Advice'
+          $ref: "#/components/schemas/Advice"
         fallback:
           type: boolean
           description: True if using demo/fallback data due to service unavailability
@@ -365,7 +365,7 @@ components:
           minItems: 3
           maxItems: 9
           items:
-            $ref: '#/components/schemas/Action'
+            $ref: "#/components/schemas/Action"
 
     Action:
       type: object
@@ -406,7 +406,7 @@ components:
           maxLength: 400
           example: "Traffic emissions spike during rush hours. Mid-afternoon typically sees 20-30% lower PM2.5 due to atmospheric mixing."
         impact:
-          $ref: '#/components/schemas/Impact'
+          $ref: "#/components/schemas/Impact"
         effort:
           type: string
           enum: [low, medium, high]

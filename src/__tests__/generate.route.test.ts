@@ -25,7 +25,7 @@ const validBody = {
 function makeRequest(body: unknown, raw = false) {
   return new NextRequest("http://localhost/api/generate", {
     method: "POST",
-    headers: { 
+    headers: {
       "x-forwarded-for": "1.2.3.4",
       "content-type": "application/json",
     },

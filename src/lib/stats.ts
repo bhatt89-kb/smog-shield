@@ -1,9 +1,9 @@
 /**
  * Statistics ledger builder for air quality data.
- * 
+ *
  * Compares measured values against WHO guidelines and calculates
  * impact metrics for recommended actions.
- * 
+ *
  * @module stats
  */
 
@@ -12,7 +12,7 @@ import type { Advice, Aqi } from "./schemas";
 /**
  * WHO 2021 air quality guidelines for 24-hour average concentration.
  * Values in micrograms per cubic meter (µg/m³).
- * 
+ *
  * @see https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines
  */
 export const WHO_PM25_24H = 15;
@@ -39,7 +39,7 @@ const AQI_LABEL = ["", "Good", "Fair", "Moderate", "Poor", "Very poor"];
 
 /**
  * Generates a caption comparing measured value to WHO guideline.
- * 
+ *
  * @param {number} value - Measured pollutant concentration
  * @param {number} guideline - WHO guideline value
  * @returns {string} Human-readable comparison text
@@ -52,18 +52,18 @@ function whoCaption(value: number, guideline: number): string {
 
 /**
  * Builds a statistics ledger from air quality data and advice.
- * 
+ *
  * Creates rows showing:
  * - Current PM2.5 and PM10 levels vs WHO guidelines
  * - Air Quality Index rating
  * - Highest impact action from the plan
  * - Average estimated impact across all actions
- * 
+ *
  * @param {Aqi} aqi - Air quality measurements
  * @param {Advice} advice - Generated action plan
  * @param {boolean} fallback - Whether this is fallback/demo data (omits real measurements)
  * @returns {LedgerRow[]} Array of ledger rows for display
- * 
+ *
  * @example
  * const rows = buildLedger(aqi, advice, false);
  * rows.forEach(row => console.log(`${row.label}: ${row.value}${row.unit || ''}`));

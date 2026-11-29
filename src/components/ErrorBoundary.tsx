@@ -1,7 +1,7 @@
 /**
  * Error Boundary component for graceful error handling.
  * Catches React errors and displays fallback UI instead of crashing.
- * 
+ *
  * @module ErrorBoundary
  */
 
@@ -22,7 +22,7 @@ interface State {
 /**
  * Error boundary component that catches JavaScript errors in child components.
  * Logs errors and displays a fallback UI.
- * 
+ *
  * @example
  * <ErrorBoundary fallback={<div>Something went wrong</div>}>
  *   <MyComponent />
@@ -41,7 +41,7 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log to error reporting service
     console.error("ErrorBoundary caught an error:", error, errorInfo);
-    
+
     // Call custom error handler if provided
     this.props.onError?.(error, errorInfo);
 
@@ -66,7 +66,8 @@ export class ErrorBoundary extends Component<Props, State> {
         >
           <h2 className="mb-2 text-xl font-semibold text-red-200">Something went wrong</h2>
           <p className="mb-4 text-red-300">
-            We&apos;re sorry, but something unexpected happened. Please refresh the page to try again.
+            We&apos;re sorry, but something unexpected happened. Please refresh the page to try
+            again.
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -100,7 +101,7 @@ export class ErrorBoundary extends Component<Props, State> {
  */
 export function withErrorBoundary<P extends object>(
   Component: React.ComponentType<P>,
-  fallback?: ReactNode
+  fallback?: ReactNode,
 ) {
   return function WithErrorBoundary(props: P) {
     return (

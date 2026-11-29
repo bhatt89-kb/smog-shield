@@ -1,9 +1,9 @@
 /**
  * Google Gemini AI integration for personalized air quality advice.
- * 
+ *
  * Generates actionable recommendations based on air quality data and
  * household information. Uses structured output to ensure consistent formatting.
- * 
+ *
  * @module gemini
  */
 
@@ -28,11 +28,11 @@ Rules:
 
 /**
  * Builds the user prompt containing air quality and household data.
- * 
+ *
  * Data is formatted as JSON and explicitly labeled as data to prevent
  * prompt injection attacks. The language rule is stated here as well so the
  * model reliably switches to Hindi, while JSON keys and enum values stay in English.
- * 
+ *
  * @param {LifestyleInput} input - User's household and lifestyle information
  * @param {Aqi} aqi - Current air quality measurements
  * @returns {string} Formatted prompt for Gemini
@@ -47,10 +47,10 @@ export function buildPrompt(input: LifestyleInput, aqi: Aqi): string {
 
 /**
  * Parses and validates raw Gemini output against AdviceSchema.
- * 
+ *
  * Strips markdown code fences if present and validates structure.
  * Throws ZodError if validation fails.
- * 
+ *
  * @param {string} raw - Raw response text from Gemini
  * @returns {Advice} Validated and typed advice object
  * @throws {z.ZodError} If response doesn't match expected schema
@@ -66,20 +66,20 @@ export function parseAdvice(raw: string): Advice {
 
 /**
  * Generates personalized air quality advice using Google Gemini.
- * 
+ *
  * Main orchestration function that:
  * 1. Initializes Gemini client with safety settings
  * 2. Sends structured prompt with AQI and household data
  * 3. Validates response against schema
  * 4. Returns typed advice object
- * 
+ *
  * @param {LifestyleInput} input - User's household information
  * @param {Aqi} aqi - Current air quality data
  * @param {string} apiKey - Google AI Studio API key
  * @returns {Promise<Advice>} Validated personalized advice
  * @throws {Error} If API call fails or times out (25s)
  * @throws {z.ZodError} If response validation fails
- * 
+ *
  * @example
  * const advice = await generateAdvice(
  *   { city: "Delhi", householdSize: 4, ... },
@@ -87,14 +87,22 @@ export function parseAdvice(raw: string): Advice {
  *   process.env.GEMINI_API_KEY
  * );
  */
-export async function generateAdvice(input: LifestyleInput, aqi: Aqi, apiKey: string): Promise<Advice> {
+export async function generateAdvice(
+  input: LifestyleInput,
+  aqi: Aqi,
+  apiKey: string,
+): Promise<Advice> {
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel(
     {
       model: process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite",
       systemInstruction: SYSTEM_INSTRUCTION,
       // Hindi (Devanagari) needs many more tokens than English; a low cap cuts the JSON off
-      generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: 8192 },
+      generationConfig: {
+        responseMimeType: "application/json",
+        temperature: 0.4,
+        maxOutputTokens: 8192,
+      },
     },
     // Hindi output is longer and slower; route.ts allows 30s total, so leave room for the AQI lookup
     { timeout: 25_000 },

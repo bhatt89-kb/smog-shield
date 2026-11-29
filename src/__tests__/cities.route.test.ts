@@ -64,7 +64,10 @@ describe("GET /api/cities", () => {
   });
 
   it("rate limits after a burst of 20 requests", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response("[]")));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation(async () => new Response("[]")),
+    );
     for (let i = 0; i < 20; i++) expect((await GET(makeRequest("Delhi"))).status).toBe(200);
     const blocked = await GET(makeRequest("Delhi"));
     expect(blocked.status).toBe(429);

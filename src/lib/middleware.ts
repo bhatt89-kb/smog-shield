@@ -1,6 +1,6 @@
 /**
  * API middleware for request validation and security.
- * 
+ *
  * @module middleware
  */
 
@@ -38,7 +38,7 @@ export const SECURITY_HEADERS = {
 
 /**
  * Validates request headers for security issues.
- * 
+ *
  * @param {NextRequest} req - Incoming request
  * @returns {{ valid: boolean; error?: string }} Validation result
  */
@@ -63,14 +63,14 @@ export function validateRequestHeaders(req: NextRequest): { valid: boolean; erro
 
 /**
  * Applies security headers to response.
- * 
+ *
  * @param {NextResponse} response - Response to enhance
  * @param {Record<string, string>} additionalHeaders - Optional extra headers
  * @returns {NextResponse} Response with security headers
  */
 export function withSecurityHeaders(
   response: NextResponse,
-  additionalHeaders: Record<string, string> = {}
+  additionalHeaders: Record<string, string> = {},
 ): NextResponse {
   Object.entries({ ...SECURITY_HEADERS, ...additionalHeaders }).forEach(([name, value]) => {
     response.headers.set(name, value);
@@ -80,7 +80,7 @@ export function withSecurityHeaders(
 
 /**
  * Creates a standardized error response with security headers.
- * 
+ *
  * @param {string} message - Error message (safe for client display)
  * @param {number} status - HTTP status code
  * @param {Record<string, string>} headers - Optional additional headers
@@ -89,29 +89,25 @@ export function withSecurityHeaders(
 export function errorResponse(
   message: string,
   status: number,
-  headers: Record<string, string> = {}
+  headers: Record<string, string> = {},
 ): NextResponse {
   const response = NextResponse.json(
     { error: message },
-    { status, headers: { "Cache-Control": "no-store", ...headers } }
+    { status, headers: { "Cache-Control": "no-store", ...headers } },
   );
   return withSecurityHeaders(response);
 }
 
 /**
  * Creates a standardized success response with security headers.
- * 
+ *
  * @param {unknown} data - Response data
  * @param {Record<string, string>} headers - Optional additional headers
  * @returns {NextResponse} Success response with security headers
  */
-export function successResponse(
-  data: unknown,
-  headers: Record<string, string> = {}
-): NextResponse {
-  const response = NextResponse.json(
-    data,
-    { headers: { "Cache-Control": "no-store", ...headers } }
-  );
+export function successResponse(data: unknown, headers: Record<string, string> = {}): NextResponse {
+  const response = NextResponse.json(data, {
+    headers: { "Cache-Control": "no-store", ...headers },
+  });
   return withSecurityHeaders(response);
 }

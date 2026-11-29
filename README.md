@@ -12,13 +12,13 @@ Enter your city and a few details about your household. The app fetches live air
 
 Winter smog is a daily health risk, but generic advice ("stay indoors") is hard to act on. Smog Shield AI turns live data into specific steps for a specific household:
 
-| Requirement | How the app answers it |
-| --- | --- |
-| Tailored to location | Live AQI, PM2.5 and PM10 for the chosen city (OpenWeather), compared with the WHO 24-hour guideline |
-| Tailored to lifestyle | Household size, vulnerable members, commute, cooking fuel, heating and purifier shape the plan |
-| Low-emission routines, indoor air hacks, sustainable swaps | Six actions, two per category |
-| Clear, direct impact | Per-action impact box, an impact chart, and a "by the numbers" ledger |
-| Families and communities | English and Hindi output; plain-language steps that suit shared households |
+| Requirement                                                | How the app answers it                                                                              |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Tailored to location                                       | Live AQI, PM2.5 and PM10 for the chosen city (OpenWeather), compared with the WHO 24-hour guideline |
+| Tailored to lifestyle                                      | Household size, vulnerable members, commute, cooking fuel, heating and purifier shape the plan      |
+| Low-emission routines, indoor air hacks, sustainable swaps | Six actions, two per category                                                                       |
+| Clear, direct impact                                       | Per-action impact box, an impact chart, and a "by the numbers" ledger                               |
+| Families and communities                                   | English and Hindi output; plain-language steps that suit shared households                          |
 
 ## Features
 
@@ -38,7 +38,7 @@ Browser (Next.js client)
   v                              v
 Route handlers (Node runtime)
   1. rate limit per IP
-  2. size cap + Zod input validation
+  2. size cap + Zod input validation + injection-pattern check
   3. cache lookup (identical inputs)
   4. OpenWeather geocoding + air pollution
   5. Gemini (system prompt, user data passed as data only)
@@ -90,13 +90,20 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Run the production build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the Vitest test suite |
+| Command              | Description                                   |
+| -------------------- | --------------------------------------------- |
+| `npm run dev`        | Start the development server                  |
+| `npm run build`      | Create a production build                     |
+| `npm start`          | Run the production build                      |
+| `npm run lint`       | Run ESLint                                    |
+| `npm run typecheck`  | Type-check with TypeScript (`tsc --noEmit`)   |
+| `npm run format`     | Format the code with Prettier                 |
+| `npm test`           | Run the Vitest test suite                     |
+| `npm run lighthouse` | Run Lighthouse CI (run `npm run build` first) |
+
+## Code style
+
+Formatting is handled by Prettier (`.prettierrc`), and line endings are normalised to LF through `.gitattributes`, so diffs stay clean on Windows, macOS and Linux. Run `npm run lint && npm run typecheck && npm test` before opening a pull request; CI runs the same checks plus a production build.
 
 ## Testing
 
@@ -107,7 +114,7 @@ Run `npm test`. The suite covers:
 - **Libraries:** AQI client, Gemini client (mocked SDK), rate limiter, cache, statistics ledger, JSON helper
 - **Accessibility:** the form and city combobox are checked with axe, plus keyboard and error-announcement behaviour
 
-Server-side logic (`src/lib` and `src/app/api`) is covered at about 90% of statements. Run `npx vitest run --coverage` after installing `@vitest/coverage-v8` to reproduce.
+Server-side logic is covered at about 85% of statements in `src/lib` and about 90% in `src/app/api`. Run `npx vitest run --coverage` after installing `@vitest/coverage-v8` to reproduce.
 
 ## Accessibility
 
@@ -123,7 +130,7 @@ Server-side logic (`src/lib` and `src/app/api`) is covered at about 90% of state
 
 - API keys are read only on the server and never sent to the browser
 - Requests are validated with Zod and capped in size; model output is validated before display
-- User input reaches the model strictly as labelled data, not as instructions, and the city field is character-restricted
+- User input reaches the model strictly as labelled data, not as instructions, and the city field is character-restricted and checked for injection patterns
 - Both endpoints are rate limited per IP. The limiter and cache are in-memory, so for multi-instance deployments use a shared store such as Redis
 - Security headers are set (CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`). The CSP currently allows inline scripts, which Next.js needs without nonces
 - Upstream errors are logged on the server and never exposed to the client
@@ -136,6 +143,8 @@ Server-side logic (`src/lib` and `src/app/api`) is covered at about 90% of state
 - Air-quality lookups are cached for 10 minutes, and identical plan requests reuse the last result
 - The Devanagari font is fetched only when Hindi text is shown
 
+More detail, and how to run Lighthouse, is in [PERFORMANCE.md](PERFORMANCE.md).
+
 ## Project structure
 
 ```
@@ -144,7 +153,8 @@ src/
     api/cities/     City autocomplete endpoint
     api/generate/   AQI lookup + AI advice endpoint
   components/       UI components (see note below)
-  lib/              AQI client, Gemini client, schemas, rate limiter, cache, stats
+  lib/              AQI client, Gemini client, schemas, rate limiter, cache, stats,
+                    useAdvice hook (request state for the page)
   __tests__/        Unit, API and accessibility tests
 ```
 

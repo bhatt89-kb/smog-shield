@@ -5,10 +5,10 @@ z.config({ jitless: true });
 
 /**
  * Validation schemas for Smog Shield AI application.
- * 
+ *
  * This module defines Zod schemas for input validation and type safety.
  * All user inputs are validated against these schemas before processing.
- * 
+ *
  * @module schemas
  */
 
@@ -23,7 +23,7 @@ const FORBIDDEN_CITY_CHARS = /[<>{}\[\]\\\/"`$;=|@#%^*+~_()!?:&\d]/;
  * Schema for validating city names.
  * Restricts input to 2-80 characters and blocks special characters
  * that could be used in injection attacks.
- * 
+ *
  * @example "New Delhi, IN"
  * @example "Mumbai"
  */
@@ -37,7 +37,7 @@ export const CitySchema = z
 /**
  * Schema for user's lifestyle and household information.
  * This data is used to generate personalized air quality recommendations.
- * 
+ *
  * @property {string} city - City name with optional country code
  * @property {number} householdSize - Number of people in household (1-20)
  * @property {boolean} hasChildrenOrElderly - Presence of vulnerable family members
@@ -63,7 +63,7 @@ export type LifestyleInput = z.infer<typeof LifestyleInputSchema>;
  * Schema for a single actionable recommendation.
  * Each action includes steps, impact quantification, and effort level.
  * Length limits are generous enough for Hindi (Devanagari) text, which is longer than English.
- * 
+ *
  * @property {string} id - Unique identifier for the action
  * @property {string} category - Type of action (routine/indoor/sustainable)
  * @property {string} title - Short descriptive title
@@ -89,7 +89,7 @@ export const ActionSchema = z.object({
 /**
  * Schema for complete AI-generated advice response.
  * Contains health alert, summary, and array of actionable recommendations.
- * 
+ *
  * @property {string} healthAlert - Urgent health guidance based on AQI
  * @property {string} summary - Overview of current situation
  * @property {Action[]} actions - List of 3-9 recommended actions
@@ -103,7 +103,7 @@ export const AdviceSchema = z.object({
 /**
  * Schema for air quality index data from OpenWeather API.
  * Contains location information and pollutant measurements.
- * 
+ *
  * @property {string} city - City name
  * @property {string} state - State/region (optional)
  * @property {string} country - Country code (optional)

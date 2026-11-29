@@ -31,8 +31,8 @@ function ActionCardBase({ action }: { action: Action }) {
           <strong>Why it works:</strong> {action.whyItWorks}
         </p>
         <p className="mt-3 rounded-md border border-violet-400/30 bg-violet-400/10 p-3">
-          <strong>Direct impact:</strong> ≈{Math.round(action.impact.estimatedReductionPercent)}% lower{" "}
-          {action.impact.metric}. {action.impact.explanation}
+          <strong>Direct impact:</strong> ≈{Math.round(action.impact.estimatedReductionPercent)}%
+          lower {action.impact.metric}. {action.impact.explanation}
         </p>
       </article>
     </GlowCard>
