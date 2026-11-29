@@ -1,4 +1,5 @@
 "use client";
+// Adapted from the React Bits "Light Rays" component (https://reactbits.dev).
 
 import { animate, cubicBezier, useInView } from "motion/react";
 import {
