@@ -114,7 +114,7 @@ Run `npm test`. The suite covers:
 - **Libraries:** AQI client, Gemini client (mocked SDK), rate limiter, cache, statistics ledger, JSON helper
 - **Accessibility:** the form and city combobox are checked with axe, plus keyboard and error-announcement behaviour
 
-Server-side logic (`src/lib` and `src/app/api`) is covered at about 90% of statements. Run `npx vitest run --coverage` after installing `@vitest/coverage-v8` to reproduce.
+Server-side logic is covered at about 85% of statements in `src/lib` and about 90% in `src/app/api`. Run `npx vitest run --coverage` after installing `@vitest/coverage-v8` to reproduce.
 
 ## Accessibility
 
