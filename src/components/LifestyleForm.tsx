@@ -10,10 +10,44 @@ const field =
   "w-full rounded-md border border-neutral-600 bg-black p-2 text-white placeholder:text-neutral-400";
 
 const SELECTS = [
-  ["commute", "Main commute", [["walk_cycle", "Walk / cycle"], ["public_transport", "Public transport"], ["two_wheeler", "Two-wheeler"], ["car", "Car"]]],
-  ["cooking", "Cooking fuel", [["lpg", "LPG"], ["piped_gas", "Piped gas"], ["induction", "Induction / electric"], ["biomass", "Wood / biomass"]]],
-  ["heating", "Winter heating", [["none", "None"], ["electric", "Electric heater"], ["gas", "Gas heater"], ["biomass_or_coal", "Wood / coal"]]],
-  ["language", "Language", [["en", "English"], ["hi", "हिन्दी"]]],
+  [
+    "commute",
+    "Main commute",
+    [
+      ["walk_cycle", "Walk / cycle"],
+      ["public_transport", "Public transport"],
+      ["two_wheeler", "Two-wheeler"],
+      ["car", "Car"],
+    ],
+  ],
+  [
+    "cooking",
+    "Cooking fuel",
+    [
+      ["lpg", "LPG"],
+      ["piped_gas", "Piped gas"],
+      ["induction", "Induction / electric"],
+      ["biomass", "Wood / biomass"],
+    ],
+  ],
+  [
+    "heating",
+    "Winter heating",
+    [
+      ["none", "None"],
+      ["electric", "Electric heater"],
+      ["gas", "Gas heater"],
+      ["biomass_or_coal", "Wood / coal"],
+    ],
+  ],
+  [
+    "language",
+    "Language",
+    [
+      ["en", "English"],
+      ["hi", "हिन्दी"],
+    ],
+  ],
 ] as const;
 
 export default function LifestyleForm({ onSubmit, loading }: Props) {
@@ -83,10 +117,12 @@ export default function LifestyleForm({ onSubmit, loading }: Props) {
           ))}
 
           <label className="flex items-center gap-2">
-            <input type="checkbox" name="vulnerable" className="h-5 w-5" /> Children or elderly at home
+            <input type="checkbox" name="vulnerable" className="h-5 w-5" /> Children or elderly at
+            home
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" name="purifier" className="h-5 w-5" /> I already have an air purifier
+            <input type="checkbox" name="purifier" className="h-5 w-5" /> I already have an air
+            purifier
           </label>
         </fieldset>
 

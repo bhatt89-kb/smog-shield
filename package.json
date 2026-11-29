@@ -10,7 +10,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -43,8 +45,9 @@
     "jsdom": "^29.1.1",
     "lighthouse": "^13.6.0",
     "postcss": "^8.5.33",
+    "prettier": "^3.10.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
+    "typescript": "^5.9.3",
     "vitest": "^4.1.12",
     "vitest-axe": "^0.1.0"
   }

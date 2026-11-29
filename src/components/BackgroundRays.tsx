@@ -16,7 +16,11 @@ function subscribeWide(onChange: () => void) {
 
 export default function BackgroundRays() {
   const reduced = useReducedMotion();
-  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
+  const wide = useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
 
   // Skip for reduced-motion users and small screens (saves battery and keeps Lighthouse high)
   if (reduced || !wide) return null;
@@ -24,25 +28,25 @@ export default function BackgroundRays() {
   return (
     <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-10 h-[70vh] opacity-80">
       <LightRays
-  raysOrigin="top-center"
-  raysColor="#ffffff"
-  raysSpeed={0.8}
-  lightSpread={0.6}
-  rayLength={2.5}
-  glow={0.5}
-  haze={0.2}
-  followMouse
-  mouseInfluence={0.1}
-  rayDensity={1}
-  raySharpness={0.35}
-  atmosphere={1}
-  intensity={0.6}
-  fadeDistance={1}
-  noiseAmount={0}
-  distortion={0}
-  pulsating={false}
-  lightMode={false}
-/>
+        raysOrigin="top-center"
+        raysColor="#ffffff"
+        raysSpeed={0.8}
+        lightSpread={0.6}
+        rayLength={2.5}
+        glow={0.5}
+        haze={0.2}
+        followMouse
+        mouseInfluence={0.1}
+        rayDensity={1}
+        raySharpness={0.35}
+        atmosphere={1}
+        intensity={0.6}
+        fadeDistance={1}
+        noiseAmount={0}
+        distortion={0}
+        pulsating={false}
+        lightMode={false}
+      />
     </div>
   );
 }

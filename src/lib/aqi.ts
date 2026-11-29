@@ -1,9 +1,9 @@
 /**
  * Air Quality Index (AQI) fetcher for OpenWeather API.
- * 
+ *
  * Retrieves live air pollution data for a specified city.
  * Uses geocoding to resolve city names to coordinates.
- * 
+ *
  * @module aqi
  */
 
@@ -54,19 +54,19 @@ async function fetchJson(url: string, code: AqiErrorCode): Promise<unknown> {
 
 /**
  * Fetches current air quality data for a city.
- * 
+ *
  * Process:
  * 1. Geocode city name to coordinates using OpenWeather Geocoding API
  * 2. Fetch air pollution data for those coordinates
  * 3. Parse and validate response against AqiSchema
- * 
+ *
  * @param {string} city - City name with optional country code (e.g., "Delhi, IN")
  * @param {string} apiKey - OpenWeather API key
  * @returns {Promise<Aqi>} Air quality data including AQI, PM2.5, and PM10
  * @throws {AqiError} code "city_not_found" if geocoding returns no results
  * @throws {AqiError} code "geo_failed" if the geocoding call fails or returns bad data
  * @throws {AqiError} code "air_failed" if the air pollution call fails or returns bad data
- * 
+ *
  * @example
  * const aqi = await fetchAqi("Delhi, IN", process.env.OPENWEATHER_API_KEY);
  * console.log(`AQI: ${aqi.aqiIndex}, PM2.5: ${aqi.pm25}`);

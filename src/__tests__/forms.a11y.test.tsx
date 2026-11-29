@@ -21,7 +21,14 @@ describe("LifestyleForm", () => {
 
   it("labels every field", () => {
     render(<LifestyleForm onSubmit={() => {}} loading={false} />);
-    for (const label of ["City", "People in household", "Main commute", "Cooking fuel", "Winter heating", "Language"]) {
+    for (const label of [
+      "City",
+      "People in household",
+      "Main commute",
+      "Cooking fuel",
+      "Winter heating",
+      "Language",
+    ]) {
       expect(screen.getByLabelText(label)).toBeTruthy();
     }
   });

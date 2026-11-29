@@ -12,13 +12,13 @@ Enter your city and a few details about your household. The app fetches live air
 
 Winter smog is a daily health risk, but generic advice ("stay indoors") is hard to act on. Smog Shield AI turns live data into specific steps for a specific household:
 
-| Requirement | How the app answers it |
-| --- | --- |
-| Tailored to location | Live AQI, PM2.5 and PM10 for the chosen city (OpenWeather), compared with the WHO 24-hour guideline |
-| Tailored to lifestyle | Household size, vulnerable members, commute, cooking fuel, heating and purifier shape the plan |
-| Low-emission routines, indoor air hacks, sustainable swaps | Six actions, two per category |
-| Clear, direct impact | Per-action impact box, an impact chart, and a "by the numbers" ledger |
-| Families and communities | English and Hindi output; plain-language steps that suit shared households |
+| Requirement                                                | How the app answers it                                                                              |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Tailored to location                                       | Live AQI, PM2.5 and PM10 for the chosen city (OpenWeather), compared with the WHO 24-hour guideline |
+| Tailored to lifestyle                                      | Household size, vulnerable members, commute, cooking fuel, heating and purifier shape the plan      |
+| Low-emission routines, indoor air hacks, sustainable swaps | Six actions, two per category                                                                       |
+| Clear, direct impact                                       | Per-action impact box, an impact chart, and a "by the numbers" ledger                               |
+| Families and communities                                   | English and Hindi output; plain-language steps that suit shared households                          |
 
 ## Features
 
@@ -90,13 +90,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Run the production build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the Vitest test suite |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm start`     | Run the production build     |
+| `npm run lint`  | Run ESLint                   |
+| `npm test`      | Run the Vitest test suite    |
 
 ## Testing
 

@@ -1,7 +1,7 @@
 /**
  * Rate limiting module using token bucket algorithm.
  * Prevents API abuse by limiting requests per IP address.
- * 
+ *
  * @module rateLimit
  */
 
@@ -15,31 +15,31 @@ type Options = { capacity?: number; refillPerSec?: number };
  */
 const buckets = new Map<string, Bucket>();
 
-const CAPACITY = 5;            // burst
+const CAPACITY = 5; // burst
 const REFILL_PER_SEC = 5 / 60; // 5 requests per minute sustained
-const MAX_KEYS = 5000;         // hard memory cap
-const STALE_MS = 10 * 60_000;  // entries idle this long are safe to drop
+const MAX_KEYS = 5000; // hard memory cap
+const STALE_MS = 10 * 60_000; // entries idle this long are safe to drop
 
 /**
  * Token bucket rate limiter implementation.
- * 
+ *
  * Allows burst traffic up to capacity while enforcing sustained rate limits.
  * Automatically refills tokens over time and cleans up stale entries.
  * The map never grows beyond MAX_KEYS entries.
- * 
+ *
  * Tip: prefix the key per endpoint (e.g. "generate:" + ip) so different
  * endpoints do not share one bucket.
- * 
+ *
  * @param {string} key - Unique identifier (typically IP address)
  * @param {number} now - Current timestamp in milliseconds
  * @param {Options} opts - Optional capacity and refill rate overrides
  * @returns {{ ok: boolean; retryAfterSec: number }} Rate limit decision
- * 
+ *
  * @example
  * const result = rateLimit("generate:192.168.1.1");
  * if (!result.ok) {
- *   return Response.json({ error: "Too many requests" }, { 
- *     status: 429, 
+ *   return Response.json({ error: "Too many requests" }, {
+ *     status: 429,
  *     headers: { "Retry-After": String(result.retryAfterSec) }
  *   });
  * }

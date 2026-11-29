@@ -11,5 +11,9 @@ function subscribe(onChange: () => void) {
 
 // Server snapshot is false so server and first client render match
 export function useReducedMotion(): boolean {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(QUERY).matches,
+    () => false,
+  );
 }
